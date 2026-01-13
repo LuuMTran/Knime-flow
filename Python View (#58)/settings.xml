@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.knime.org/2008/09/XMLConfig" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.knime.org/2008/09/XMLConfig http://www.knime.org/XMLConfig_2008_09.xsd" key="settings.xml">
+    <entry key="node_file" type="xstring" value="settings.xml"/>
+    <config key="flow_stack"/>
+    <config key="internal_node_subsettings">
+        <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
+    </config>
+    <config key="model">
+        <entry key="python3_command" type="xstring" value=""/>
+        <entry key="script" type="xstring" value="import knime.scripting.io as knio%%00010%%00010import numpy as np%%00010import pandas as pd%%00010import matplotlib.pyplot as plt%%00010%%00010# --- Read confusion matrix from input table ---%%00010cm_df = knio.input_tables[0].to_pandas()%%00010%%00010# If the first column is labels (non-numeric), use it as index%%00010if cm_df.shape[1] &gt; 1 and not np.issubdtype(cm_df.dtypes.iloc[0], np.number):%%00010    cm_df = cm_df.set_index(cm_df.columns[0])%%00010%%00010# Force numeric (just in case)%%00010cm_df = cm_df.apply(pd.to_numeric, errors=&quot;coerce&quot;).fillna(0)%%00010%%00010cm = cm_df.values%%00010x_labels = [str(c) for c in cm_df.columns]%%00010y_labels = [str(i) for i in cm_df.index]%%00010%%00010# --- Plot ---%%00010fig, ax = plt.subplots(figsize=(7, 6))%%00010im = ax.imshow(cm, interpolation=&quot;nearest&quot;)%%00010fig.colorbar(im, ax=ax)%%00010%%00010ax.set(%%00010    xticks=np.arange(len(x_labels)),%%00010    yticks=np.arange(len(y_labels)),%%00010    xticklabels=x_labels,%%00010    yticklabels=y_labels,%%00010    xlabel=&quot;Predicted label&quot;,%%00010    ylabel=&quot;True label&quot;,%%00010    title=&quot;Confusion Matrix&quot;%%00010)%%00010%%00010plt.setp(ax.get_xticklabels(), rotation=45, ha=&quot;right&quot;, rotation_mode=&quot;anchor&quot;)%%00010%%00010# Add numbers in each cell%%00010threshold = cm.max() / 2 if cm.max() != 0 else 0%%00010for i in range(cm.shape[0]):%%00010    for j in range(cm.shape[1]):%%00010        ax.text(%%00010            j, i, f&quot;{cm[i, j]:g}&quot;,%%00010            ha=&quot;center&quot;, va=&quot;center&quot;,%%00010            color=&quot;white&quot; if cm[i, j] &gt; threshold else &quot;black&quot;%%00010        )%%00010%%00010fig.tight_layout()%%00010%%00010# --- Show in KNIME view (newer KNIME scripting supports this) ---%%00010try:%%00010    knio.output_view = knio.view_matplotlib(fig)%%00010except AttributeError:%%00010    # Fallback: just show when running interactively%%00010    plt.show()%%00010"/>
+    </config>
+    <config key="variables">
+        <entry key="version" type="xstring" value="V_2019_09_13"/>
+        <config key="tree">
+            <config key="python3_command">
+                <entry key="used_variable" type="xstring" value=""/>
+                <entry key="used_variable_flawed" type="xboolean" value="false"/>
+                <entry key="exposed_variable" type="xstring" isnull="true" value=""/>
+            </config>
+        </config>
+    </config>
+    <entry key="customDescription" type="xstring" isnull="true" value=""/>
+    <entry key="state" type="xstring" value="EXECUTED"/>
+    <entry key="factory" type="xstring" value="org.knime.python3.scripting.nodes2.view.PythonViewNodeFactory"/>
+    <entry key="node-name" type="xstring" value="Python View"/>
+    <entry key="node-bundle-name" type="xstring" value="KNIME Python 3 - Scripting Nodes"/>
+    <entry key="node-bundle-symbolic-name" type="xstring" value="org.knime.python3.scripting.nodes"/>
+    <entry key="node-bundle-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-bundle-version" type="xstring" value="5.4.1.v202501291500"/>
+    <entry key="node-feature-name" type="xstring" value="KNIME Python Integration"/>
+    <entry key="node-feature-symbolic-name" type="xstring" value="org.knime.features.python3.scripting.feature.group"/>
+    <entry key="node-feature-vendor" type="xstring" value="KNIME AG, Zurich, Switzerland"/>
+    <entry key="node-feature-version" type="xstring" value="5.4.1.v202505221150"/>
+    <config key="factory_settings"/>
+    <config key="node_creation_config">
+        <config key="Input object (pickled)"/>
+        <config key="Input table">
+            <config key="port_0">
+                <entry key="object_class" type="xstring" value="org.knime.core.node.BufferedDataTable"/>
+            </config>
+        </config>
+        <config key="Output image"/>
+    </config>
+    <entry key="name" type="xstring" value="Python View"/>
+    <entry key="hasContent" type="xboolean" value="true"/>
+    <entry key="isInactive" type="xboolean" value="false"/>
+    <config key="ports"/>
+    <config key="filestores">
+        <entry key="file_store_location" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" isnull="true" value=""/>
+    </config>
+</config>
